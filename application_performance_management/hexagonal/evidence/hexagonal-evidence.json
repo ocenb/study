@@ -1,0 +1,427 @@
+{
+  "domain_purity_audit": {
+    "checked_files": 14,
+    "violations_count": 0
+  },
+  "pure_domain_suites": [
+    {
+      "name": "edu.study.apm.vacancies.domain.DomainPurityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.017
+    },
+    {
+      "name": "edu.study.apm.vacancies.domain.SalaryParserTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.013
+    },
+    {
+      "name": "edu.study.apm.vacancies.domain.VacancyAnalyticsCoreTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.725
+    }
+  ],
+  "all_suites": [
+    {
+      "name": "edu.study.apm.vacancies.adapter.AdaptersIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.548
+    },
+    {
+      "name": "edu.study.apm.vacancies.adapter.CachingIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.534
+    },
+    {
+      "name": "edu.study.apm.vacancies.adapter.ParseDeliveryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 4.498
+    },
+    {
+      "name": "edu.study.apm.vacancies.domain.DomainPurityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.017
+    },
+    {
+      "name": "edu.study.apm.vacancies.domain.SalaryParserTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.014
+    },
+    {
+      "name": "edu.study.apm.vacancies.domain.VacancyAnalyticsCoreTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "time_sec": 0.715
+    }
+  ],
+  "live_adapter_runs": {
+    "file_to_rest": {
+      "sourceAdapter": "file:vacancies-sample.json",
+      "outputAdapter": "rest-response",
+      "analysis": {
+        "generatedAt": "2026-12-06T09:33:57.869188200Z",
+        "source": "file:vacancies-sample.json",
+        "totalVacancies": 6,
+        "vacanciesWithSalary": 5,
+        "minSalaryRub": 180000,
+        "maxSalaryRub": 342000,
+        "averageSalaryRub": 265520,
+        "medianSalaryRub": 285600,
+        "byCity": [
+          {
+            "city": "Москва",
+            "vacancyCount": 2,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 321000
+          },
+          {
+            "city": "Санкт-Петербург",
+            "vacancyCount": 2,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 232800
+          },
+          {
+            "city": "Екатеринбург",
+            "vacancyCount": 1,
+            "withSalaryCount": 0,
+            "averageSalaryRub": null
+          },
+          {
+            "city": "Казань",
+            "vacancyCount": 1,
+            "withSalaryCount": 1,
+            "averageSalaryRub": 220000
+          }
+        ],
+        "topSkills": [
+          {
+            "skill": "Java",
+            "count": 6
+          },
+          {
+            "skill": "PostgreSQL",
+            "count": 3
+          },
+          {
+            "skill": "Redis",
+            "count": 3
+          },
+          {
+            "skill": "Spring Boot",
+            "count": 3
+          },
+          {
+            "skill": "Kafka",
+            "count": 2
+          },
+          {
+            "skill": "Kubernetes",
+            "count": 2
+          },
+          {
+            "skill": "SQL",
+            "count": 2
+          },
+          {
+            "skill": "Docker",
+            "count": 1
+          },
+          {
+            "skill": "HTTP",
+            "count": 1
+          },
+          {
+            "skill": "Hibernate",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "file_to_db": {
+      "sourceAdapter": "file:vacancies-sample.json",
+      "outputAdapter": "jpa-database",
+      "analysis": {
+        "generatedAt": "2026-12-06T09:33:57.884256572Z",
+        "source": "file:vacancies-sample.json",
+        "totalVacancies": 6,
+        "vacanciesWithSalary": 5,
+        "minSalaryRub": 180000,
+        "maxSalaryRub": 342000,
+        "averageSalaryRub": 265520,
+        "medianSalaryRub": 285600,
+        "byCity": [
+          {
+            "city": "Москва",
+            "vacancyCount": 2,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 321000
+          },
+          {
+            "city": "Санкт-Петербург",
+            "vacancyCount": 2,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 232800
+          },
+          {
+            "city": "Екатеринбург",
+            "vacancyCount": 1,
+            "withSalaryCount": 0,
+            "averageSalaryRub": null
+          },
+          {
+            "city": "Казань",
+            "vacancyCount": 1,
+            "withSalaryCount": 1,
+            "averageSalaryRub": 220000
+          }
+        ],
+        "topSkills": [
+          {
+            "skill": "Java",
+            "count": 6
+          },
+          {
+            "skill": "PostgreSQL",
+            "count": 3
+          },
+          {
+            "skill": "Redis",
+            "count": 3
+          },
+          {
+            "skill": "Spring Boot",
+            "count": 3
+          },
+          {
+            "skill": "Kafka",
+            "count": 2
+          },
+          {
+            "skill": "Kubernetes",
+            "count": 2
+          },
+          {
+            "skill": "SQL",
+            "count": 2
+          },
+          {
+            "skill": "Docker",
+            "count": 1
+          },
+          {
+            "skill": "HTTP",
+            "count": 1
+          },
+          {
+            "skill": "Hibernate",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "rest_to_rest": {
+      "sourceAdapter": "rest-api:http://127.0.0.1:18095/mock-habr/api/vacancies",
+      "outputAdapter": "rest-response",
+      "analysis": {
+        "generatedAt": "2026-12-06T09:33:57.984080857Z",
+        "source": "rest-api:http://127.0.0.1:18095/mock-habr/api/vacancies",
+        "totalVacancies": 4,
+        "vacanciesWithSalary": 4,
+        "minSalaryRub": 180000,
+        "maxSalaryRub": 342000,
+        "averageSalaryRub": 260500,
+        "medianSalaryRub": 260000,
+        "byCity": [
+          {
+            "city": "Москва",
+            "vacancyCount": 2,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 321000
+          },
+          {
+            "city": "Казань",
+            "vacancyCount": 1,
+            "withSalaryCount": 1,
+            "averageSalaryRub": 220000
+          },
+          {
+            "city": "Санкт-Петербург",
+            "vacancyCount": 1,
+            "withSalaryCount": 1,
+            "averageSalaryRub": 180000
+          }
+        ],
+        "topSkills": [
+          {
+            "skill": "Java",
+            "count": 4
+          },
+          {
+            "skill": "Spring Boot",
+            "count": 3
+          },
+          {
+            "skill": "PostgreSQL",
+            "count": 2
+          },
+          {
+            "skill": "Redis",
+            "count": 2
+          },
+          {
+            "skill": "Docker",
+            "count": 1
+          },
+          {
+            "skill": "Hibernate",
+            "count": 1
+          },
+          {
+            "skill": "JVM",
+            "count": 1
+          },
+          {
+            "skill": "Kafka",
+            "count": 1
+          },
+          {
+            "skill": "Kubernetes",
+            "count": 1
+          },
+          {
+            "skill": "Prometheus",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "db_to_db": {
+      "sourceAdapter": "jpa-database",
+      "outputAdapter": "jpa-database",
+      "analysis": {
+        "generatedAt": "2026-12-06T09:33:58.002252353Z",
+        "source": "jpa-database",
+        "totalVacancies": 20,
+        "vacanciesWithSalary": 17,
+        "minSalaryRub": 155000,
+        "maxSalaryRub": 342000,
+        "averageSalaryRub": 248976,
+        "medianSalaryRub": 260000,
+        "byCity": [
+          {
+            "city": "Москва",
+            "vacancyCount": 5,
+            "withSalaryCount": 5,
+            "averageSalaryRub": 275400
+          },
+          {
+            "city": "Санкт-Петербург",
+            "vacancyCount": 5,
+            "withSalaryCount": 4,
+            "averageSalaryRub": 250150
+          },
+          {
+            "city": "Екатеринбург",
+            "vacancyCount": 3,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 222500
+          },
+          {
+            "city": "Казань",
+            "vacancyCount": 3,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 240000
+          },
+          {
+            "city": "Нижний Новгород",
+            "vacancyCount": 2,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 227500
+          },
+          {
+            "city": "Новосибирск",
+            "vacancyCount": 2,
+            "withSalaryCount": 2,
+            "averageSalaryRub": 237500
+          }
+        ],
+        "topSkills": [
+          {
+            "skill": "Java",
+            "count": 20
+          },
+          {
+            "skill": "Spring Boot",
+            "count": 11
+          },
+          {
+            "skill": "PostgreSQL",
+            "count": 10
+          },
+          {
+            "skill": "Redis",
+            "count": 10
+          },
+          {
+            "skill": "Kafka",
+            "count": 7
+          },
+          {
+            "skill": "Kubernetes",
+            "count": 6
+          },
+          {
+            "skill": "SQL",
+            "count": 5
+          },
+          {
+            "skill": "Docker",
+            "count": 4
+          },
+          {
+            "skill": "Git",
+            "count": 3
+          },
+          {
+            "skill": "Hibernate",
+            "count": 3
+          }
+        ]
+      }
+    },
+    "saved_db_reports": [
+      {
+        "id": "383bb631-9e45-4ab5-a8cf-9943ba4e264b",
+        "sourceName": "jpa-database",
+        "totalVacancies": 20,
+        "vacanciesWithSalary": 17,
+        "averageSalaryRub": 248976,
+        "medianSalaryRub": 260000
+      },
+      {
+        "id": "072722ef-321f-483c-9574-3593bbd9d43d",
+        "sourceName": "file:vacancies-sample.json",
+        "totalVacancies": 6,
+        "vacanciesWithSalary": 5,
+        "averageSalaryRub": 265520,
+        "medianSalaryRub": 285600
+      }
+    ]
+  }
+}

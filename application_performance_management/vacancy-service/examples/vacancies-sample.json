@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1000150058",
+    "url": "https://career.habr.com/vacancies/1000150058",
+    "title": "Senior Java Backend Developer",
+    "company": "FinTech Lab",
+    "salary": "от 260 000 до 340 000 ₽",
+    "requirements": "Java, Spring Boot, PostgreSQL, Redis, Kafka",
+    "city": "Москва",
+    "publishedAt": "2026-11-18"
+  },
+  {
+    "id": "1000150059",
+    "url": "https://career.habr.com/vacancies/1000150059",
+    "title": "Middle Java Developer",
+    "company": "CloudPay",
+    "salary": "от 180 000 ₽",
+    "requirements": "Java, Spring Boot, SQL, Docker",
+    "city": "Санкт-Петербург",
+    "publishedAt": "2026-11-19"
+  },
+  {
+    "id": "1000150060",
+    "url": "https://career.habr.com/vacancies/1000150060",
+    "title": "Platform Performance Engineer",
+    "company": "StreamCore",
+    "salary": "от 3 200 до 4 000 $",
+    "requirements": "Java, JVM, Prometheus, Redis, Kubernetes",
+    "city": "Москва",
+    "publishedAt": "2026-11-20"
+  },
+  {
+    "id": "1000150061",
+    "url": "https://career.habr.com/vacancies/1000150061",
+    "title": "Backend Engineer (Spring)",
+    "company": "DataGrid",
+    "salary": "до 220 000 ₽",
+    "requirements": "Java, Spring Boot, Hibernate, PostgreSQL",
+    "city": "Казань",
+    "publishedAt": "2026-11-21"
+  },
+  {
+    "id": "1000150062",
+    "url": "https://career.habr.com/vacancies/1000150062",
+    "title": "Java QA Automation Engineer",
+    "company": "QualityHub",
+    "salary": null,
+    "requirements": "Java, JUnit, HTTP, SQL",
+    "city": "Екатеринбург",
+    "publishedAt": "2026-11-22"
+  },
+  {
+    "id": "1000150063",
+    "url": "https://career.habr.com/vacancies/1000150063",
+    "title": "Distributed Systems Developer",
+    "company": "ScaleNet",
+    "salary": "от 2 800 €",
+    "requirements": "Java, Kafka, Redis, Kubernetes, PostgreSQL",
+    "city": "Санкт-Петербург",
+    "publishedAt": "2026-11-23"
+  }
+]

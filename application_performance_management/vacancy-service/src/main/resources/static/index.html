@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Парсер вакансий: REST + Polling vs WebSocket</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --ws: #1a7f37;
+      --ws-hover: #116329;
+      --warn: #9a6700;
+      --err: #cf222e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:hover { background: #e5e7eb; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    button.btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+    }
+    button.btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-poll { background: var(--accent); }
+    .btn-poll:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-ws { background: var(--ws); }
+    .btn-ws:hover:not(:disabled) { background: var(--ws-hover); }
+    .btn-secondary {
+      background: #4b5563;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #374151; }
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fafbfc;
+    }
+    .metric .label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .metric .value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e5e7eb;
+    }
+    .status-SUCCEEDED { background: #dafbe1; color: #116329; }
+    .status-RUNNING, .status-QUEUED { background: #fff8c5; color: #9a6700; }
+    .status-FAILED { background: #ffebe9; color: #cf222e; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f6f8fa; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .vacancy-card {
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .vacancy-card .title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .vacancy-card .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .vacancy-card pre {
+      margin: 6px 0 0;
+      padding: 10px;
+      background: #f6f8fa;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .log-box {
+      max-height: 220px;
+      overflow-y: auto;
+      background: #0d1117;
+      color: #e6edf3;
+      border-radius: 6px;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Парсер вакансий: сравнение REST + Polling и WebSocket</h1>
+      <p>Один HTML-файл без фреймворков. Polling опрашивает <code>/api/parse/{id}/status</code> каждые 500 мс, WebSocket получает push по <code>/ws/parse</code> сразу после завершения.</p>
+    </header>
+
+    <section class="card">
+      <h2>Параметры запуска</h2>
+      <div class="form-grid">
+        <div>
+          <label for="url-input">URL вакансии</label>
+          <input id="url-input" type="text" placeholder="http://127.0.0.1:8080/mock-habr/vacancies/1000150058">
+        </div>
+        <div>
+          <label for="delay-input">Искусственная задержка, мс</label>
+          <input id="delay-input" type="number" min="0" max="15000" step="500" value="0">
+        </div>
+      </div>
+
+      <div class="presets">
+        <button type="button" class="chip" data-mock="1000150058">Mock: Senior Java (#1000150058)</button>
+        <button type="button" class="chip" data-mock="1000150059">Mock: Middle Java (#1000150059)</button>
+        <button type="button" class="chip" data-mock="1000150060">Mock: Performance Engineer (#1000150060)</button>
+        <button type="button" class="chip" data-delay="0">Задержка: 0 мс</button>
+        <button type="button" class="chip" data-delay="5000">Задержка: 5 000 мс</button>
+      </div>
+
+      <div class="actions">
+        <button id="btn-polling" type="button" class="btn btn-poll">REST + Polling (500 мс)</button>
+        <button id="btn-ws" type="button" class="btn btn-ws">WebSocket (push)</button>
+        <button id="btn-both" type="button" class="btn btn-secondary">Сравнить оба режима</button>
+        <label class="checkbox-inline">
+          <input id="ws-fresh" type="checkbox" checked>
+          Новое WS-соединение на каждый запуск
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Последний запуск</h2>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="label">Режим / статус</div>
+          <div class="value" id="m-mode">—</div>
+        </div>
+        <div class="metric">
+          <div class="label">HTTP-запросов</div>
+          <div class="value" id="m-http">0</div>
+        </div>
+        <div class="metric">
+          <div class="label">WebSocket-фреймов</div>
+          <div class="value" id="m-ws">0</div>
+        </div>
+        <div class="metric">
+          <div class="label">Объём полезных данных</div>
+          <div class="value" id="m-bytes">0 Б</div>
+        </div>
+        <div class="metric">
+          <div class="label">Время до результата</div>
+          <div class="value" id="m-time">0 мс</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Результат парсинга</h2>
+      <div id="vacancy-output" class="vacancy-card">
+        <div class="meta">Запустите парсинг в режиме Polling или WebSocket.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>История замеров</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Режим</th>
+            <th class="num">Задержка, мс</th>
+            <th class="num">HTTP-запросы</th>
+            <th class="num">WS-фреймы</th>
+            <th class="num">Payload, Б</th>
+            <th class="num">Сервер, мс</th>
+            <th class="num">Клиент, мс</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Журнал сетевых событий</h2>
+      <div id="event-log" class="log-box">Готов к работе.</div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const POLL_INTERVAL_MS = 500;
+      const encoder = new TextEncoder();
+
+      const urlInput = document.getElementById("url-input");
+      const delayInput = document.getElementById("delay-input");
+      const wsFreshCheckbox = document.getElementById("ws-fresh");
+      const btnPolling = document.getElementById("btn-polling");
+      const btnWs = document.getElementById("btn-ws");
+      const btnBoth = document.getElementById("btn-both");
+      const mMode = document.getElementById("m-mode");
+      const mHttp = document.getElementById("m-http");
+      const mWs = document.getElementById("m-ws");
+      const mBytes = document.getElementById("m-bytes");
+      const mTime = document.getElementById("m-time");
+      const vacancyOutput = document.getElementById("vacancy-output");
+      const historyBody = document.getElementById("history-body");
+      const eventLog = document.getElementById("event-log");
+
+      const defaultMockUrl = `${window.location.origin}/mock-habr/vacancies/1000150058`;
+      urlInput.value = defaultMockUrl;
+
+      let sharedSocket = null;
+      let busy = false;
+      window.__runHistory = [];
+      window.__lastRunMetrics = null;
+
+      function byteLength(str) {
+        return encoder.encode(str || "").length;
+      }
+
+      function setBusy(state) {
+        busy = state;
+        btnPolling.disabled = state;
+        btnWs.disabled = state;
+        btnBoth.disabled = state;
+      }
+
+      function clearLog() {
+        eventLog.textContent = "";
+      }
+
+      function appendLog(startTs, message) {
+        const elapsed = Math.round(performance.now() - startTs);
+        const line = `[+${String(elapsed).padStart(5, " ")} ms] ${message}`;
+        eventLog.textContent += (eventLog.textContent ? "\n" : "") + line;
+        eventLog.scrollTop = eventLog.scrollHeight;
+      }
+
+      function updateMetrics(metrics) {
+        mMode.innerHTML = `${metrics.modeLabel} <span class="status-badge status-${metrics.status}">${metrics.status}</span>`;
+        mHttp.textContent = String(metrics.httpRequests);
+        mWs.textContent = String(metrics.wsFrames);
+        mBytes.textContent = `${metrics.payloadBytes} Б`;
+        mTime.textContent = `${Math.round(metrics.clientDurationMs)} мс`;
+      }
+
+      function renderVacancy(vacancy, salaryRange, error) {
+        if (error) {
+          vacancyOutput.innerHTML = `<div style="color: var(--err); font-weight: 600;">Ошибка: ${escapeHtml(error)}</div>`;
+          return;
+        }
+        if (!vacancy) {
+          vacancyOutput.innerHTML = `<div class="meta">Ожидание результата...</div>`;
+          return;
+        }
+        const salaryNorm = salaryRange
+          ? ` (оценка в RUB: ${salaryRange.minRub ?? "—"} .. ${salaryRange.maxRub ?? "—"}, валюта ${salaryRange.originalCurrency})`
+          : "";
+        vacancyOutput.innerHTML = `
+          <div class="title">${escapeHtml(vacancy.title)}</div>
+          <div class="meta">
+            Компания: <strong>${escapeHtml(vacancy.company)}</strong> ·
+            Город: <strong>${escapeHtml(vacancy.city || "Не указан")}</strong> ·
+            Дата: <strong>${escapeHtml(vacancy.publishedAt)}</strong>
+          </div>
+          <div>Зарплата: <strong>${escapeHtml(vacancy.salary || "Не указана")}</strong>${escapeHtml(salaryNorm)}</div>
+          <div class="meta">URL: ${escapeHtml(vacancy.url)}</div>
+          <pre>${escapeHtml(vacancy.requirements || "Требования не указаны")}</pre>
+        `;
+      }
+
+      function appendHistory(metrics) {
+        window.__lastRunMetrics = metrics;
+        window.__runHistory.push(metrics);
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${escapeHtml(metrics.modeLabel)}</td>
+          <td class="num">${metrics.delayMs}</td>
+          <td class="num">${metrics.httpRequests}</td>
+          <td class="num">${metrics.wsFrames}</td>
+          <td class="num">${metrics.payloadBytes}</td>
+          <td class="num">${metrics.serverDurationMs ?? "—"}</td>
+          <td class="num">${metrics.clientDurationMs.toFixed(1)}</td>
+        `;
+        historyBody.prepend(row);
+      }
+
+      function escapeHtml(text) {
+        return String(text ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function runPolling() {
+        const url = urlInput.value.trim();
+        const delayMs = Math.max(0, Number(delayInput.value) || 0);
+        const startTs = performance.now();
+        clearLog();
+        renderVacancy(null, null, null);
+
+        let httpRequests = 0;
+        let payloadBytes = 0;
+        let statusPolls = 0;
+
+        const reqBody = JSON.stringify({ url, delayMs });
+        payloadBytes += byteLength(reqBody);
+        httpRequests += 1;
+        appendLog(startTs, `POST /api/parse (delayMs=${delayMs})`);
+
+        const postResp = await fetch("/api/parse", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: reqBody,
+        });
+        const postText = await postResp.text();
+        payloadBytes += byteLength(postText);
+        if (!postResp.ok) {
+          throw new Error(`POST /api/parse вернул HTTP ${postResp.status}: ${postText}`);
+        }
+        const job = JSON.parse(postText);
+        appendLog(startTs, `<- ${postResp.status} jobId=${job.id} status=${job.status} (${byteLength(postText)} Б)`);
+
+        let currentJob = job;
+        updateMetrics({
+          modeLabel: "REST + Polling",
+          status: currentJob.status,
+          httpRequests,
+          wsFrames: 0,
+          payloadBytes,
+          clientDurationMs: performance.now() - startTs,
+        });
+
+        while (currentJob.status === "QUEUED" || currentJob.status === "RUNNING") {
+          await sleep(POLL_INTERVAL_MS);
+          httpRequests += 1;
+          statusPolls += 1;
+          const pollUrl = `/api/parse/${job.id}/status`;
+          const statusResp = await fetch(pollUrl, { cache: "no-store" });
+          const statusText = await statusResp.text();
+          payloadBytes += byteLength(statusText);
+          currentJob = JSON.parse(statusText);
+          appendLog(startTs, `GET ${pollUrl} -> ${currentJob.status} (${byteLength(statusText)} Б)`);
+          updateMetrics({
+            modeLabel: "REST + Polling",
+            status: currentJob.status,
+            httpRequests,
+            wsFrames: 0,
+            payloadBytes,
+            clientDurationMs: performance.now() - startTs,
+          });
+        }
+
+        httpRequests += 1;
+        const resultUrl = `/api/parse/${job.id}/result`;
+        const resResp = await fetch(resultUrl, { cache: "no-store" });
+        const resText = await resResp.text();
+        payloadBytes += byteLength(resText);
+        const resultData = JSON.parse(resText);
+        const clientDurationMs = performance.now() - startTs;
+        appendLog(startTs, `GET ${resultUrl} -> ${resResp.status} (${byteLength(resText)} Б), готово за ${clientDurationMs.toFixed(1)} мс`);
+
+        renderVacancy(resultData.vacancy, resultData.salaryRange, resultData.job?.error);
+
+        const metrics = {
+          mode: "polling",
+          modeLabel: "REST + Polling",
+          delayMs,
+          status: resultData.job.status,
+          httpRequests,
+          statusPolls,
+          wsFrames: 0,
+          payloadBytes,
+          serverDurationMs: resultData.job.durationMs,
+          clientDurationMs,
+        };
+        updateMetrics(metrics);
+        appendHistory(metrics);
+        return metrics;
+      }
+
+      function openWebSocket(freshConnection) {
+        if (!freshConnection && sharedSocket && sharedSocket.readyState === WebSocket.OPEN) {
+          return Promise.resolve({ socket: sharedSocket, upgraded: false });
+        }
+        if (sharedSocket && sharedSocket.readyState === WebSocket.OPEN) {
+          sharedSocket.close();
+          sharedSocket = null;
+        }
+        const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+        const wsUrl = `${proto}//${window.location.host}/ws/parse`;
+        return new Promise((resolve, reject) => {
+          const ws = new WebSocket(wsUrl);
+          ws.addEventListener("open", () => {
+            sharedSocket = ws;
+            resolve({ socket: ws, upgraded: true });
+          }, { once: true });
+          ws.addEventListener("error", () => reject(new Error("Ошибка подключения WebSocket")), { once: true });
+        });
+      }
+
+      async function runWebSocket() {
+        const url = urlInput.value.trim();
+        const delayMs = Math.max(0, Number(delayInput.value) || 0);
+        const fresh = wsFreshCheckbox.checked;
+        const startTs = performance.now();
+        clearLog();
+        renderVacancy(null, null, null);
+
+        const { socket, upgraded } = await openWebSocket(fresh);
+        const httpRequests = upgraded ? 1 : 0;
+        let wsFrames = 0;
+        let payloadBytes = 0;
+
+        if (upgraded) {
+          appendLog(startTs, `WS Upgrade /ws/parse -> 101 Switching Protocols`);
+        } else {
+          appendLog(startTs, `Использовано открытое WS-соединение /ws/parse`);
+        }
+
+        const result = await new Promise((resolve, reject) => {
+          const onMessage = (event) => {
+            wsFrames += 1;
+            const raw = String(event.data);
+            payloadBytes += byteLength(raw);
+            const msg = JSON.parse(raw);
+            appendLog(startTs, `WS <- ${msg.type} status=${msg.status} (${byteLength(raw)} Б)`);
+            updateMetrics({
+              modeLabel: upgraded ? "WebSocket (new)" : "WebSocket (reused)",
+              status: msg.status,
+              httpRequests,
+              wsFrames,
+              payloadBytes,
+              clientDurationMs: performance.now() - startTs,
+            });
+            if (msg.type === "RESULT" || msg.type === "ERROR") {
+              socket.removeEventListener("message", onMessage);
+              resolve(msg);
+            }
+          };
+          socket.addEventListener("message", onMessage);
+          socket.addEventListener("error", () => reject(new Error("Ошибка WebSocket-канала")), { once: true });
+
+          const reqPayload = JSON.stringify({ url, delayMs });
+          wsFrames += 1;
+          payloadBytes += byteLength(reqPayload);
+          appendLog(startTs, `WS -> PARSE delayMs=${delayMs} (${byteLength(reqPayload)} Б)`);
+          socket.send(reqPayload);
+        });
+
+        const clientDurationMs = performance.now() - startTs;
+        appendLog(startTs, `Готово за ${clientDurationMs.toFixed(1)} мс`);
+        renderVacancy(result.vacancy, result.salaryRange, result.error);
+
+        const metrics = {
+          mode: "websocket",
+          modeLabel: upgraded ? "WebSocket (new)" : "WebSocket (reused)",
+          delayMs,
+          status: result.status,
+          httpRequests,
+          statusPolls: 0,
+          wsFrames,
+          payloadBytes,
+          serverDurationMs: result.durationMs,
+          clientDurationMs,
+        };
+        updateMetrics(metrics);
+        appendHistory(metrics);
+        return metrics;
+      }
+
+      async function safeRun(fn) {
+        if (busy) return;
+        setBusy(true);
+        try {
+          await fn();
+        } catch (err) {
+          renderVacancy(null, null, err.message || String(err));
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      btnPolling.addEventListener("click", () => safeRun(runPolling));
+      btnWs.addEventListener("click", () => safeRun(runWebSocket));
+      btnBoth.addEventListener("click", () => safeRun(async () => {
+        await runPolling();
+        await runWebSocket();
+      }));
+
+      document.querySelectorAll(".chip[data-mock]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          urlInput.value = `${window.location.origin}/mock-habr/vacancies/${chip.dataset.mock}`;
+        });
+      });
+      document.querySelectorAll(".chip[data-delay]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          delayInput.value = chip.dataset.delay;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+{
+  "seed_count": 4000,
+  "redis_version": "Redis server v=8.12.1 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=2ff2cbb0d7c17e56",
+  "single_instance": {
+    "none": {
+      "curl": {
+        "analytics": {
+          "miss_ms_samples": [
+            98.444,
+            79.987,
+            82.752,
+            79.375,
+            78.175
+          ],
+          "hit_ms_samples": [
+            81.745,
+            88.379,
+            81.498,
+            76.135,
+            77.983
+          ],
+          "miss_ms_median": 79.987,
+          "hit_ms_median": 81.498,
+          "speedup": 0.98
+        },
+        "vacancy_by_id": {
+          "miss_ms_samples": [
+            3.947,
+            3.703,
+            3.117,
+            3.375,
+            3.851
+          ],
+          "hit_ms_samples": [
+            3.457,
+            3.353,
+            3.539,
+            3.469,
+            3.248
+          ],
+          "miss_ms_median": 3.703,
+          "hit_ms_median": 3.457,
+          "speedup": 1.07
+        },
+        "by_city": {
+          "miss_ms_samples": [
+            16.41,
+            16.236,
+            17.158,
+            15.214,
+            16.031
+          ],
+          "hit_ms_samples": [
+            17.483,
+            16.676,
+            15.704,
+            16.886,
+            14.883
+          ],
+          "miss_ms_median": 16.236,
+          "hit_ms_median": 16.676,
+          "speedup": 0.97
+        }
+      },
+      "wrk": {
+        "analytics": {
+          "requests_per_sec": 25.43,
+          "latency_avg": "605.78ms",
+          "latency_p50": "641.92ms",
+          "latency_p99": "895.26ms",
+          "non_2xx": 0
+        },
+        "vacancy_by_id": {
+          "requests_per_sec": 10232.17,
+          "latency_avg": "5.83ms",
+          "latency_p50": "1.30ms",
+          "latency_p99": "184.47ms",
+          "non_2xx": 0
+        }
+      }
+    },
+    "caffeine": {
+      "curl": {
+        "analytics": {
+          "miss_ms_samples": [
+            104.205,
+            105.189,
+            94.012,
+            82.756,
+            82.43
+          ],
+          "hit_ms_samples": [
+            2.319,
+            2.48,
+            1.955,
+            1.709,
+            1.639
+          ],
+          "miss_ms_median": 94.012,
+          "hit_ms_median": 1.955,
+          "speedup": 48.09
+        },
+        "vacancy_by_id": {
+          "miss_ms_samples": [
+            4.171,
+            4.074,
+            4.175,
+            3.748,
+            3.719
+          ],
+          "hit_ms_samples": [
+            1.694,
+            1.801,
+            1.758,
+            1.564,
+            1.699
+          ],
+          "miss_ms_median": 4.074,
+          "hit_ms_median": 1.699,
+          "speedup": 2.4
+        },
+        "by_city": {
+          "miss_ms_samples": [
+            18.046,
+            15.696,
+            17.549,
+            17.322,
+            16.4
+          ],
+          "hit_ms_samples": [
+            3.594,
+            3.481,
+            3.806,
+            4.087,
+            2.995
+          ],
+          "miss_ms_median": 17.322,
+          "hit_ms_median": 3.594,
+          "speedup": 4.82
+        }
+      },
+      "wrk": {
+        "analytics": {
+          "requests_per_sec": 34539.85,
+          "latency_avg": "654.01us",
+          "latency_p50": "361.00us",
+          "latency_p99": "4.43ms",
+          "non_2xx": 0
+        },
+        "vacancy_by_id": {
+          "requests_per_sec": 41870.64,
+          "latency_avg": "484.59us",
+          "latency_p50": "320.00us",
+          "latency_p99": "3.47ms",
+          "non_2xx": 0
+        }
+      }
+    },
+    "redis": {
+      "curl": {
+        "analytics": {
+          "miss_ms_samples": [
+            130.657,
+            99.971,
+            107.928,
+            84.17,
+            92.304
+          ],
+          "hit_ms_samples": [
+            3.226,
+            3.387,
+            3.25,
+            2.594,
+            3.104
+          ],
+          "miss_ms_median": 99.971,
+          "hit_ms_median": 3.226,
+          "speedup": 30.99
+        },
+        "vacancy_by_id": {
+          "miss_ms_samples": [
+            5.726,
+            5.434,
+            5.461,
+            4.905,
+            4.754
+          ],
+          "hit_ms_samples": [
+            2.616,
+            2.717,
+            2.64,
+            2.404,
+            2.242
+          ],
+          "miss_ms_median": 5.434,
+          "hit_ms_median": 2.616,
+          "speedup": 2.08
+        },
+        "by_city": {
+          "miss_ms_samples": [
+            22.562,
+            19.196,
+            23.722,
+            19.472,
+            17.498
+          ],
+          "hit_ms_samples": [
+            7.365,
+            7.026,
+            10.944,
+            6.247,
+            5.097
+          ],
+          "miss_ms_median": 19.472,
+          "hit_ms_median": 7.026,
+          "speedup": 2.77
+        }
+      },
+      "wrk": {
+        "analytics": {
+          "requests_per_sec": 20112.12,
+          "latency_avg": "849.94us",
+          "latency_p50": "666.00us",
+          "latency_p99": "3.44ms",
+          "non_2xx": 0
+        },
+        "vacancy_by_id": {
+          "requests_per_sec": 26423.22,
+          "latency_avg": "607.37us",
+          "latency_p50": "569.00us",
+          "latency_p99": "1.53ms",
+          "non_2xx": 0
+        }
+      }
+    }
+  },
+  "two_instances": {
+    "caffeine": {
+      "cache_type": "caffeine",
+      "inst1_cache_manager": "CaffeineCacheManager",
+      "inst2_cache_manager": "CaffeineCacheManager",
+      "analytics_sharing": {
+        "inst1_first_ms": 143.566,
+        "inst1_db_queries_after_first": 1,
+        "inst1_second_ms": 2.818,
+        "inst1_db_queries_after_second": 1,
+        "inst2_first_ms": 122.293,
+        "inst2_db_queries_after_first": 1,
+        "inst2_second_ms": 2.691,
+        "inst2_db_queries_after_second": 1
+      },
+      "invalidation": {
+        "original_salary_inst1": "от 260 000 до 340 000 ₽",
+        "original_salary_inst2": "от 260 000 до 340 000 ₽",
+        "inst1_card_db_before_put": 1,
+        "inst2_card_db_before_put": 1,
+        "updated_salary_sent_to_inst1": "от 390 000 ₽",
+        "salary_read_on_inst1_after_put": "от 390 000 ₽",
+        "salary_read_on_inst2_after_put": "от 260 000 до 340 000 ₽",
+        "inst1_card_db_after_put": 2,
+        "inst2_card_db_after_put": 1,
+        "inst2_analytics_avg_before_put": 260229,
+        "inst2_analytics_avg_after_put": 260229
+      }
+    },
+    "redis": {
+      "cache_type": "redis",
+      "inst1_cache_manager": "RedisCacheManager",
+      "inst2_cache_manager": "RedisCacheManager",
+      "analytics_sharing": {
+        "inst1_first_ms": 290.73,
+        "inst1_db_queries_after_first": 1,
+        "inst1_second_ms": 4.337,
+        "inst1_db_queries_after_second": 1,
+        "inst2_first_ms": 4.66,
+        "inst2_db_queries_after_first": 0,
+        "inst2_second_ms": 3.827,
+        "inst2_db_queries_after_second": 0
+      },
+      "invalidation": {
+        "original_salary_inst1": "от 260 000 до 340 000 ₽",
+        "original_salary_inst2": "от 260 000 до 340 000 ₽",
+        "inst1_card_db_before_put": 1,
+        "inst2_card_db_before_put": 0,
+        "updated_salary_sent_to_inst1": "от 410 000 ₽",
+        "salary_read_on_inst1_after_put": "от 410 000 ₽",
+        "salary_read_on_inst2_after_put": "от 410 000 ₽",
+        "inst1_card_db_after_put": 2,
+        "inst2_card_db_after_put": 0,
+        "inst2_analytics_avg_before_put": 260229,
+        "inst2_analytics_avg_after_put": 260261
+      },
+      "redis_inspection": {
+        "keys_before_evict": [
+          "vacancy-service::vacancyAnalytics::summary",
+          "vacancy-service::vacancyById::1000150058"
+        ],
+        "ttls_sec": {
+          "vacancy-service::vacancyAnalytics::summary": 600,
+          "vacancy-service::vacancyById::1000150058": 600
+        },
+        "sample_vacancy_json": "{\"id\":\"1000150058\",\"url\":\"https://career.habr.com/vacancies/1000150058\",\"title\":\"Senior Java Backend Developer\",\"company\":\"FinTech Lab\",\"salary\":\"от 260 000 до 340 000 ₽\",\"requirements\":\"Java, Spring Boot, PostgreSQL, Redis, Kafka\",\"city\":\"Москва\",\"publishedAt\":\"2026-11-18\"}",
+        "exists_vacancy_key_right_after_put": 0,
+        "keys_right_after_put": []
+      }
+    }
+  }
+}

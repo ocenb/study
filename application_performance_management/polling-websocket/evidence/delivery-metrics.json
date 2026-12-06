@@ -1,0 +1,1311 @@
+{
+  "summaries": [
+    {
+      "scenario": "polling_0ms",
+      "runs": 5,
+      "delay_ms": 0,
+      "http_requests_median": 3,
+      "http_requests_mean": 3,
+      "status_polls_median": 1,
+      "ws_frames_median": 0,
+      "payload_bytes_median": 1577,
+      "wire_bytes_median": 3846,
+      "wire_bytes_mean": 3846,
+      "server_duration_ms_median": 6,
+      "client_duration_ms_median": 522.9,
+      "client_duration_ms_mean": 522.54,
+      "delivery_overhead_ms_median": 516.9
+    },
+    {
+      "scenario": "ws_new_0ms",
+      "runs": 5,
+      "delay_ms": 0,
+      "http_requests_median": 1,
+      "http_requests_mean": 1,
+      "status_polls_median": 0,
+      "ws_frames_median": 3,
+      "payload_bytes_median": 1028,
+      "wire_bytes_median": 1765,
+      "wire_bytes_mean": 1765,
+      "server_duration_ms_median": 6,
+      "client_duration_ms_median": 23.2,
+      "client_duration_ms_mean": 23.28,
+      "delivery_overhead_ms_median": 16.9
+    },
+    {
+      "scenario": "ws_reused_0ms",
+      "runs": 5,
+      "delay_ms": 0,
+      "http_requests_median": 0,
+      "http_requests_mean": 0,
+      "status_polls_median": 0,
+      "ws_frames_median": 3,
+      "payload_bytes_median": 1028,
+      "wire_bytes_median": 1042,
+      "wire_bytes_mean": 1042,
+      "server_duration_ms_median": 6,
+      "client_duration_ms_median": 15.2,
+      "client_duration_ms_mean": 15.2,
+      "delivery_overhead_ms_median": 9.3
+    },
+    {
+      "scenario": "polling_5000ms",
+      "runs": 3,
+      "delay_ms": 5000,
+      "http_requests_median": 12,
+      "http_requests_mean": 12,
+      "status_polls_median": 10,
+      "ws_frames_median": 0,
+      "payload_bytes_median": 3944,
+      "wire_bytes_median": 12765,
+      "wire_bytes_mean": 12765,
+      "server_duration_ms_median": 5006,
+      "client_duration_ms_median": 5058.3,
+      "client_duration_ms_mean": 5059.27,
+      "delivery_overhead_ms_median": 52.3
+    },
+    {
+      "scenario": "ws_new_5000ms",
+      "runs": 3,
+      "delay_ms": 5000,
+      "http_requests_median": 1,
+      "http_requests_mean": 1,
+      "status_polls_median": 0,
+      "ws_frames_median": 3,
+      "payload_bytes_median": 1040,
+      "wire_bytes_median": 1777,
+      "wire_bytes_mean": 1777,
+      "server_duration_ms_median": 5006,
+      "client_duration_ms_median": 5023.2,
+      "client_duration_ms_mean": 5023.33,
+      "delivery_overhead_ms_median": 16.9
+    },
+    {
+      "scenario": "ws_reused_5000ms",
+      "runs": 3,
+      "delay_ms": 5000,
+      "http_requests_median": 0,
+      "http_requests_mean": 0,
+      "status_polls_median": 0,
+      "ws_frames_median": 3,
+      "payload_bytes_median": 1040,
+      "wire_bytes_median": 1054,
+      "wire_bytes_mean": 1054,
+      "server_duration_ms_median": 5006,
+      "client_duration_ms_median": 5008.8,
+      "client_duration_ms_mean": 5008.63,
+      "delivery_overhead_ms_median": 3
+    }
+  ],
+  "raw": {
+    "polling_0ms": [
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 3,
+        "statusPolls": 1,
+        "wsFrames": 0,
+        "payloadBytes": 1577,
+        "serverDurationMs": 6,
+        "clientDurationMs": 522.9000000003725,
+        "cdp_http_requests": 3,
+        "cdp_http_api_requests": 3,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 1822,
+        "cdp_http_response_bytes": 2024,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 3846,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 656,
+            "response_bytes": 431
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/5d67d128-fc3f-4970-a477-3e303767be74/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 459
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/5d67d128-fc3f-4970-a477-3e303767be74/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1134
+          }
+        ],
+        "ws_frames": []
+      },
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 3,
+        "statusPolls": 1,
+        "wsFrames": 0,
+        "payloadBytes": 1577,
+        "serverDurationMs": 6,
+        "clientDurationMs": 523,
+        "cdp_http_requests": 3,
+        "cdp_http_api_requests": 3,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 1822,
+        "cdp_http_response_bytes": 2024,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 3846,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 656,
+            "response_bytes": 431
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/6156adbd-e19e-4ee5-91fc-3a71d0ca489b/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 459
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/6156adbd-e19e-4ee5-91fc-3a71d0ca489b/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1134
+          }
+        ],
+        "ws_frames": []
+      },
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 3,
+        "statusPolls": 1,
+        "wsFrames": 0,
+        "payloadBytes": 1577,
+        "serverDurationMs": 6,
+        "clientDurationMs": 523.1999999992549,
+        "cdp_http_requests": 3,
+        "cdp_http_api_requests": 3,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 1822,
+        "cdp_http_response_bytes": 2024,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 3846,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 656,
+            "response_bytes": 431
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/f85615ed-460b-47c6-8f4f-01470984f6a8/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 459
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/f85615ed-460b-47c6-8f4f-01470984f6a8/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1134
+          }
+        ],
+        "ws_frames": []
+      },
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 3,
+        "statusPolls": 1,
+        "wsFrames": 0,
+        "payloadBytes": 1577,
+        "serverDurationMs": 7,
+        "clientDurationMs": 521.7999999988824,
+        "cdp_http_requests": 3,
+        "cdp_http_api_requests": 3,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 1822,
+        "cdp_http_response_bytes": 2024,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 3846,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 656,
+            "response_bytes": 431
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/12fdf83c-6725-43f1-8f38-8e19f70c3c9d/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 459
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/12fdf83c-6725-43f1-8f38-8e19f70c3c9d/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1134
+          }
+        ],
+        "ws_frames": []
+      },
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 3,
+        "statusPolls": 1,
+        "wsFrames": 0,
+        "payloadBytes": 1577,
+        "serverDurationMs": 6,
+        "clientDurationMs": 521.7999999988824,
+        "cdp_http_requests": 3,
+        "cdp_http_api_requests": 3,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 1822,
+        "cdp_http_response_bytes": 2024,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 3846,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 656,
+            "response_bytes": 431
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/98ddca14-6102-40a3-ad92-ff94214f2851/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 459
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/98ddca14-6102-40a3-ad92-ff94214f2851/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1134
+          }
+        ],
+        "ws_frames": []
+      }
+    ],
+    "ws_new_0ms": [
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 7,
+        "clientDurationMs": 23.59999999962747,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1765,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 6,
+        "clientDurationMs": 23.800000000745058,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1765,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 6,
+        "clientDurationMs": 23.200000001117587,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1765,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 6,
+        "clientDurationMs": 22.90000000037253,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1765,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 6,
+        "clientDurationMs": 22.90000000037253,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1765,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      }
+    ],
+    "ws_reused_0ms": [
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 5,
+        "clientDurationMs": 15.599999999627471,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1042,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 6,
+        "clientDurationMs": 14.900000000372529,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1042,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 6,
+        "clientDurationMs": 15.299999998882413,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1042,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 6,
+        "clientDurationMs": 15.200000001117587,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1042,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 0,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1028,
+        "serverDurationMs": 5,
+        "clientDurationMs": 15,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1028,
+        "cdp_ws_wire_bytes": 1042,
+        "cdp_total_wire_bytes": 1042,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 75,
+            "wire_bytes": 81
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 161,
+            "wire_bytes": 165
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 792,
+            "wire_bytes": 796
+          }
+        ]
+      }
+    ],
+    "polling_5000ms": [
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 12,
+        "statusPolls": 10,
+        "wsFrames": 0,
+        "payloadBytes": 3944,
+        "serverDurationMs": 5006,
+        "clientDurationMs": 5058,
+        "cdp_http_requests": 12,
+        "cdp_http_api_requests": 12,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 6811,
+        "cdp_http_response_bytes": 5954,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 12765,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 398,
+            "response_bytes": 434
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 465
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/86038f08-0403-4286-9122-6df94e040c59/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1140
+          }
+        ],
+        "ws_frames": []
+      },
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 12,
+        "statusPolls": 10,
+        "wsFrames": 0,
+        "payloadBytes": 3944,
+        "serverDurationMs": 5008,
+        "clientDurationMs": 5061.5,
+        "cdp_http_requests": 12,
+        "cdp_http_api_requests": 12,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 6811,
+        "cdp_http_response_bytes": 5954,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 12765,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 398,
+            "response_bytes": 434
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 465
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/00cb4371-56bd-48a3-addf-8e9b3192bcd4/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1140
+          }
+        ],
+        "ws_frames": []
+      },
+      {
+        "mode": "polling",
+        "modeLabel": "REST + Polling",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 12,
+        "statusPolls": 10,
+        "wsFrames": 0,
+        "payloadBytes": 3944,
+        "serverDurationMs": 5006,
+        "clientDurationMs": 5058.300000000745,
+        "cdp_http_requests": 12,
+        "cdp_http_api_requests": 12,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 6811,
+        "cdp_http_response_bytes": 5954,
+        "cdp_ws_frames_sent": 0,
+        "cdp_ws_frames_received": 0,
+        "cdp_ws_payload_bytes": 0,
+        "cdp_ws_wire_bytes": 0,
+        "cdp_total_wire_bytes": 12765,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/api/parse",
+            "status": 202,
+            "request_bytes": 398,
+            "response_bytes": 434
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 435
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/status",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 465
+          },
+          {
+            "method": "GET",
+            "url": "/api/parse/7df8b127-47d3-4305-8199-aaa298c937ba/result",
+            "status": 200,
+            "request_bytes": 583,
+            "response_bytes": 1140
+          }
+        ],
+        "ws_frames": []
+      }
+    ],
+    "ws_new_5000ms": [
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1040,
+        "serverDurationMs": 5007,
+        "clientDurationMs": 5023.9000000003725,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1040,
+        "cdp_ws_wire_bytes": 1054,
+        "cdp_total_wire_bytes": 1777,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 78,
+            "wire_bytes": 84
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 164,
+            "wire_bytes": 168
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 798,
+            "wire_bytes": 802
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1040,
+        "serverDurationMs": 5006,
+        "clientDurationMs": 5023.199999999255,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1040,
+        "cdp_ws_wire_bytes": 1054,
+        "cdp_total_wire_bytes": 1777,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 78,
+            "wire_bytes": 84
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 164,
+            "wire_bytes": 168
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 798,
+            "wire_bytes": 802
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (new)",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 1,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1040,
+        "serverDurationMs": 5006,
+        "clientDurationMs": 5022.9000000003725,
+        "cdp_http_requests": 1,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 1,
+        "cdp_http_request_bytes": 505,
+        "cdp_http_response_bytes": 218,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1040,
+        "cdp_ws_wire_bytes": 1054,
+        "cdp_total_wire_bytes": 1777,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 78,
+            "wire_bytes": 84
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 164,
+            "wire_bytes": 168
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 798,
+            "wire_bytes": 802
+          }
+        ]
+      }
+    ],
+    "ws_reused_5000ms": [
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1040,
+        "serverDurationMs": 5006,
+        "clientDurationMs": 5008.799999998882,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1040,
+        "cdp_ws_wire_bytes": 1054,
+        "cdp_total_wire_bytes": 1054,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 78,
+            "wire_bytes": 84
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 164,
+            "wire_bytes": 168
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 798,
+            "wire_bytes": 802
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1040,
+        "serverDurationMs": 5006,
+        "clientDurationMs": 5009,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1040,
+        "cdp_ws_wire_bytes": 1054,
+        "cdp_total_wire_bytes": 1054,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 78,
+            "wire_bytes": 84
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 164,
+            "wire_bytes": 168
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 798,
+            "wire_bytes": 802
+          }
+        ]
+      },
+      {
+        "mode": "websocket",
+        "modeLabel": "WebSocket (reused)",
+        "delayMs": 5000,
+        "status": "SUCCEEDED",
+        "httpRequests": 0,
+        "statusPolls": 0,
+        "wsFrames": 3,
+        "payloadBytes": 1040,
+        "serverDurationMs": 5005,
+        "clientDurationMs": 5008.0999999996275,
+        "cdp_http_requests": 0,
+        "cdp_http_api_requests": 0,
+        "cdp_ws_upgrades": 0,
+        "cdp_http_request_bytes": 0,
+        "cdp_http_response_bytes": 0,
+        "cdp_ws_frames_sent": 1,
+        "cdp_ws_frames_received": 2,
+        "cdp_ws_payload_bytes": 1040,
+        "cdp_ws_wire_bytes": 1054,
+        "cdp_total_wire_bytes": 1054,
+        "requests": [],
+        "ws_frames": [
+          {
+            "direction": "sent",
+            "payload_bytes": 78,
+            "wire_bytes": 84
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 164,
+            "wire_bytes": 168
+          },
+          {
+            "direction": "received",
+            "payload_bytes": 798,
+            "wire_bytes": 802
+          }
+        ]
+      }
+    ]
+  }
+}

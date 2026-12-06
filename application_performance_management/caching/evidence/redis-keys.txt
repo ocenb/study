@@ -1,0 +1,13 @@
+{
+  "keys_before_evict": [
+    "vacancy-service::vacancyAnalytics::summary",
+    "vacancy-service::vacancyById::1000150058"
+  ],
+  "ttls_sec": {
+    "vacancy-service::vacancyAnalytics::summary": 600,
+    "vacancy-service::vacancyById::1000150058": 600
+  },
+  "sample_vacancy_json": "{\"id\":\"1000150058\",\"url\":\"https://career.habr.com/vacancies/1000150058\",\"title\":\"Senior Java Backend Developer\",\"company\":\"FinTech Lab\",\"salary\":\"от 260 000 до 340 000 ₽\",\"requirements\":\"Java, Spring Boot, PostgreSQL, Redis, Kafka\",\"city\":\"Москва\",\"publishedAt\":\"2026-11-18\"}",
+  "exists_vacancy_key_right_after_put": 0,
+  "keys_right_after_put": []
+}

@@ -1,0 +1,13 @@
+Running 8s test @ http://127.0.0.1:18091/api/vacancies/1000150058
+  4 threads and 16 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   484.59us  602.32us  14.70ms   92.90%
+    Req/Sec    10.52k     1.05k   12.56k    77.19%
+  Latency Distribution
+     50%  320.00us
+     75%  428.00us
+     90%  740.00us
+     99%    3.47ms
+  335043 requests in 8.00s, 132.02MB read
+Requests/sec:  41870.64
+Transfer/sec:     16.50MB

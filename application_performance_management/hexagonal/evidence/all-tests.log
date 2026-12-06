@@ -1,0 +1,196 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< edu.study.apm:vacancy-service >--------------------
+[INFO] Building vacancy-service 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ vacancy-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ vacancy-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ vacancy-service ---
+[INFO] skip non existing resourceDirectory /home/unix-user/projects/study/application_performance_management/vacancy-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ vacancy-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ vacancy-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.study.apm.vacancies.domain.VacancyAnalyticsCoreTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.715 s -- in edu.study.apm.vacancies.domain.VacancyAnalyticsCoreTest
+[INFO] Running edu.study.apm.vacancies.domain.DomainPurityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in edu.study.apm.vacancies.domain.DomainPurityTest
+[INFO] Running edu.study.apm.vacancies.domain.SalaryParserTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in edu.study.apm.vacancies.domain.SalaryParserTest
+[INFO] Running edu.study.apm.vacancies.adapter.ParseDeliveryTest
+14:33:46.961 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.study.apm.vacancies.adapter.ParseDeliveryTest]: ParseDeliveryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:33:47.033 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.study.apm.vacancies.VacancyServiceApplication for test class edu.study.apm.vacancies.adapter.ParseDeliveryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.9)
+
+2026-12-06T14:33:47.309+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.ParseDeliveryTest        : Starting ParseDeliveryTest using Java 21.0.13.1 with PID 17097 (started by unix-user in /home/unix-user/projects/study/application_performance_management/vacancy-service)
+2026-12-06T14:33:47.310+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.ParseDeliveryTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T14:33:47.927+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-06T14:33:47.928+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T14:33:48.015+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 81 ms. Found 2 JPA repository interfaces.
+2026-12-06T14:33:48.026+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-06T14:33:48.027+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-06T14:33:48.038+05:00  INFO 17097 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface edu.study.apm.vacancies.adapter.out.persistence.AnalysisReportJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-06T14:33:48.039+05:00  INFO 17097 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface edu.study.apm.vacancies.adapter.out.persistence.VacancyJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-06T14:33:48.039+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-12-06T14:33:48.390+05:00  INFO 17097 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-06T14:33:48.398+05:00  INFO 17097 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T14:33:48.398+05:00  INFO 17097 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-12-06T14:33:48.427+05:00  INFO 17097 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-06T14:33:48.427+05:00  INFO 17097 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1105 ms
+2026-12-06T14:33:48.612+05:00  INFO 17097 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-06T14:33:48.641+05:00  INFO 17097 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.39.Final
+2026-12-06T14:33:48.661+05:00  INFO 17097 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-06T14:33:48.738+05:00  INFO 17097 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T14:33:48.755+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T14:33:48.859+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:delivery-test user=SA
+2026-12-06T14:33:48.860+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T14:33:48.907+05:00  INFO 17097 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-06T14:33:49.303+05:00  INFO 17097 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T14:33:49.340+05:00  INFO 17097 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T14:33:49.945+05:00  INFO 17097 --- [           main] e.s.a.vacancies.application.DataSeeder   : Seeded 6 vacancies into database before web server startup
+2026-12-06T14:33:49.996+05:00  INFO 17097 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-06T14:33:50.533+05:00  INFO 17097 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-06T14:33:50.595+05:00  INFO 17097 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 34161 (http) with context path '/'
+2026-12-06T14:33:50.606+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.ParseDeliveryTest        : Started ParseDeliveryTest in 3.483 seconds (process running for 4.892)
+2026-12-06T14:33:50.733+05:00  INFO 17097 --- [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T14:33:50.733+05:00  INFO 17097 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T14:33:50.734+05:00  INFO 17097 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-06T14:33:51.120+05:00  INFO 17097 --- [vacancy-parse-1] e.s.a.v.application.ParseJobService      : Parse job 94a7c129-258a-447c-b045-f131dd60d216 for vacancy 1000150059 succeeded in 300 ms (delay=150 ms)
+2026-12-06T14:33:51.328+05:00  INFO 17097 --- [vacancy-parse-2] e.s.a.v.application.ParseJobService      : Parse job 0f05d0e4-ffe0-4095-9603-8ccd7be5b623 for vacancy 1000150058 succeeded in 158 ms (delay=150 ms)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.498 s -- in edu.study.apm.vacancies.adapter.ParseDeliveryTest
+[INFO] Running edu.study.apm.vacancies.adapter.CachingIntegrationTest
+2026-12-06T14:33:51.386+05:00  INFO 17097 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.study.apm.vacancies.adapter.CachingIntegrationTest]: CachingIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T14:33:51.388+05:00  INFO 17097 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.study.apm.vacancies.VacancyServiceApplication for test class edu.study.apm.vacancies.adapter.CachingIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.9)
+
+2026-12-06T14:33:51.405+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.CachingIntegrationTest   : Starting CachingIntegrationTest using Java 21.0.13.1 with PID 17097 (started by unix-user in /home/unix-user/projects/study/application_performance_management/vacancy-service)
+2026-12-06T14:33:51.406+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.CachingIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T14:33:51.554+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-06T14:33:51.554+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T14:33:51.561+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 2 JPA repository interfaces.
+2026-12-06T14:33:51.563+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-06T14:33:51.563+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-06T14:33:51.567+05:00  INFO 17097 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface edu.study.apm.vacancies.adapter.out.persistence.AnalysisReportJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-06T14:33:51.567+05:00  INFO 17097 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface edu.study.apm.vacancies.adapter.out.persistence.VacancyJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-06T14:33:51.567+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 0 Redis repository interfaces.
+2026-12-06T14:33:51.620+05:00  INFO 17097 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-06T14:33:51.621+05:00  INFO 17097 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-06T14:33:51.626+05:00  INFO 17097 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T14:33:51.627+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-06T14:33:51.629+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:cache-test user=SA
+2026-12-06T14:33:51.629+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-06T14:33:51.630+05:00  INFO 17097 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-06T14:33:51.656+05:00  INFO 17097 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T14:33:51.659+05:00  INFO 17097 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T14:33:51.713+05:00  INFO 17097 --- [           main] e.s.a.vacancies.application.DataSeeder   : Seeded 20 vacancies into database before web server startup
+2026-12-06T14:33:51.755+05:00  INFO 17097 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-06T14:33:51.858+05:00  INFO 17097 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-06T14:33:51.869+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.CachingIntegrationTest   : Started CachingIntegrationTest in 0.476 seconds (process running for 6.156)
+2026-12-06T14:33:51.877+05:00  INFO 17097 --- [           main] e.s.a.v.a.VacancyCatalogService          : Evicted all vacancy caches
+2026-12-06T14:33:51.878+05:00  INFO 17097 --- [           main] e.s.a.v.a.VacancyCatalogService          : DB query #1 for vacancyById(1000150058)
+2026-12-06T14:33:51.886+05:00  INFO 17097 --- [           main] e.s.a.v.a.VacancyCatalogService          : DB full-table scan #1 for vacancyAnalytics(summary)
+2026-12-06T14:33:51.907+05:00  INFO 17097 --- [           main] e.s.a.v.a.VacancyCatalogService          : Updated vacancy 1000150058 and evicted caches
+2026-12-06T14:33:51.910+05:00  INFO 17097 --- [           main] e.s.a.v.a.VacancyCatalogService          : DB query #2 for vacancyById(1000150058)
+2026-12-06T14:33:51.911+05:00  INFO 17097 --- [           main] e.s.a.v.a.VacancyCatalogService          : DB full-table scan #2 for vacancyAnalytics(summary)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.534 s -- in edu.study.apm.vacancies.adapter.CachingIntegrationTest
+[INFO] Running edu.study.apm.vacancies.adapter.AdaptersIntegrationTest
+2026-12-06T14:33:51.921+05:00  INFO 17097 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.study.apm.vacancies.adapter.AdaptersIntegrationTest]: AdaptersIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T14:33:51.925+05:00  INFO 17097 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.study.apm.vacancies.VacancyServiceApplication for test class edu.study.apm.vacancies.adapter.AdaptersIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.9)
+
+2026-12-06T14:33:51.939+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.AdaptersIntegrationTest  : Starting AdaptersIntegrationTest using Java 21.0.13.1 with PID 17097 (started by unix-user in /home/unix-user/projects/study/application_performance_management/vacancy-service)
+2026-12-06T14:33:51.939+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.AdaptersIntegrationTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T14:33:52.119+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-06T14:33:52.119+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T14:33:52.126+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 2 JPA repository interfaces.
+2026-12-06T14:33:52.127+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-06T14:33:52.127+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-06T14:33:52.130+05:00  INFO 17097 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface edu.study.apm.vacancies.adapter.out.persistence.AnalysisReportJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-06T14:33:52.130+05:00  INFO 17097 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface edu.study.apm.vacancies.adapter.out.persistence.VacancyJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-06T14:33:52.130+05:00  INFO 17097 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1 ms. Found 0 Redis repository interfaces.
+2026-12-06T14:33:52.176+05:00  INFO 17097 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-06T14:33:52.177+05:00  INFO 17097 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-06T14:33:52.182+05:00  INFO 17097 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T14:33:52.182+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-06T14:33:52.184+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:adapters-test user=SA
+2026-12-06T14:33:52.184+05:00  INFO 17097 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-06T14:33:52.185+05:00  INFO 17097 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-06T14:33:52.205+05:00  INFO 17097 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T14:33:52.207+05:00  INFO 17097 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T14:33:52.260+05:00  INFO 17097 --- [           main] e.s.a.vacancies.application.DataSeeder   : Seeded 12 vacancies into database before web server startup
+2026-12-06T14:33:52.279+05:00  INFO 17097 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-06T14:33:52.361+05:00  INFO 17097 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-06T14:33:52.361+05:00  INFO 17097 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-06T14:33:52.363+05:00  INFO 17097 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-06T14:33:52.366+05:00  INFO 17097 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-12-06T14:33:52.377+05:00  INFO 17097 --- [           main] e.s.a.v.adapter.AdaptersIntegrationTest  : Started AdaptersIntegrationTest in 0.45 seconds (process running for 6.664)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.548 s -- in edu.study.apm.vacancies.adapter.AdaptersIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.021 s
+[INFO] Finished at: 2026-12-06T14:33:52+05:00
+[INFO] ------------------------------------------------------------------------
