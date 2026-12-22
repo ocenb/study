@@ -1,0 +1,13 @@
+Running 8s test @ http://127.0.0.1:18098/api/storage/mongo/vacancies?city=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&from=2026-12-16&to=2026-12-22
+  4 threads and 16 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     5.30ms    1.94ms  22.44ms   75.24%
+    Req/Sec   760.98     92.63     0.91k    67.81%
+  Latency Distribution
+     50%    4.87ms
+     75%    6.21ms
+     90%    7.83ms
+     99%   11.76ms
+  24287 requests in 8.02s, 1.33GB read
+Requests/sec:   3026.66
+Transfer/sec:    169.32MB

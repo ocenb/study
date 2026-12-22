@@ -7,3 +7,4 @@
 5. [Доставка результата парсинга: REST + Polling и WebSocket](polling-websocket/REPORT.md)
 6. [Кэширование горячих данных: Caffeine и Redis](caching/REPORT.md)
 7. [Гексагональная архитектура (Ports & Adapters)](hexagonal/REPORT.md)
+8. [Сравнение реляционной (PostgreSQL) и нереляционной (MongoDB) СУБД](storage-comparison/REPORT.md)

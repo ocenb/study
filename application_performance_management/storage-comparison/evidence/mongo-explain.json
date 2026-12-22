@@ -1,0 +1,400 @@
+{
+  "byCityAndDate": {
+    "winningPlan": {
+      "isCached": true,
+      "stage": "SORT",
+      "sortPattern": {
+        "publishedAt": -1,
+        "_id": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "city": 1,
+            "publishedAt": -1
+          },
+          "indexName": "idx_mongo_city_published",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "city": [],
+            "publishedAt": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "city": [
+              "[\"Москва\", \"Москва\"]"
+            ],
+            "publishedAt": [
+              "[new Date(1797879600000), new Date(1797361200000)]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 112,
+      "executionTimeMillis": 1,
+      "totalKeysExamined": 112,
+      "totalDocsExamined": 112,
+      "executionStages": {
+        "isCached": true,
+        "stage": "SORT",
+        "nReturned": 112,
+        "executionTimeMillisEstimate": 0,
+        "works": 226,
+        "advanced": 112,
+        "needTime": 113,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "sortPattern": {
+          "publishedAt": -1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "totalDataSizeSorted": 80849,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 112,
+          "executionTimeMillisEstimate": 0,
+          "works": 113,
+          "advanced": 112,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 112,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 112,
+            "executionTimeMillisEstimate": 0,
+            "works": 113,
+            "advanced": 112,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "city": 1,
+              "publishedAt": -1
+            },
+            "indexName": "idx_mongo_city_published",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "city": [],
+              "publishedAt": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "city": [
+                "[\"Москва\", \"Москва\"]"
+              ],
+              "publishedAt": [
+                "[new Date(1797879600000), new Date(1797361200000)]"
+              ]
+            },
+            "keysExamined": 112,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "byCompanyName": {
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "company.name": 1
+        },
+        "indexName": "idx_mongo_company_name",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "company.name": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "company.name": [
+            "[\"FinTech Lab\", \"FinTech Lab\"]"
+          ]
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 125,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 125,
+      "totalDocsExamined": 125,
+      "executionStages": {
+        "isCached": false,
+        "stage": "FETCH",
+        "nReturned": 125,
+        "executionTimeMillisEstimate": 0,
+        "works": 126,
+        "advanced": 125,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 125,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 125,
+          "executionTimeMillisEstimate": 0,
+          "works": 126,
+          "advanced": 125,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "company.name": 1
+          },
+          "indexName": "idx_mongo_company_name",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "company.name": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "company.name": [
+              "[\"FinTech Lab\", \"FinTech Lab\"]"
+            ]
+          },
+          "keysExamined": 125,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "bySkillAndDate": {
+    "winningPlan": {
+      "isCached": true,
+      "stage": "SORT",
+      "sortPattern": {
+        "publishedAt": -1,
+        "_id": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "skills": 1,
+            "publishedAt": -1
+          },
+          "indexName": "idx_mongo_skills_published",
+          "isMultiKey": true,
+          "multiKeyPaths": {
+            "skills": [
+              "skills"
+            ],
+            "publishedAt": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "skills": [
+              "[\"Redis\", \"Redis\"]"
+            ],
+            "publishedAt": [
+              "[new Date(1797879600000), new Date(1797361200000)]"
+            ]
+          }
+        }
+      }
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 224,
+      "executionTimeMillis": 1,
+      "totalKeysExamined": 224,
+      "totalDocsExamined": 224,
+      "executionStages": {
+        "isCached": true,
+        "stage": "SORT",
+        "nReturned": 224,
+        "executionTimeMillisEstimate": 0,
+        "works": 450,
+        "advanced": 224,
+        "needTime": 225,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "sortPattern": {
+          "publishedAt": -1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "totalDataSizeSorted": 159962,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 224,
+          "executionTimeMillisEstimate": 0,
+          "works": 225,
+          "advanced": 224,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 224,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 224,
+            "executionTimeMillisEstimate": 0,
+            "works": 225,
+            "advanced": 224,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "skills": 1,
+              "publishedAt": -1
+            },
+            "indexName": "idx_mongo_skills_published",
+            "isMultiKey": true,
+            "multiKeyPaths": {
+              "skills": [
+                "skills"
+              ],
+              "publishedAt": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "skills": [
+                "[\"Redis\", \"Redis\"]"
+              ],
+              "publishedAt": [
+                "[new Date(1797879600000), new Date(1797361200000)]"
+              ]
+            },
+            "keysExamined": 224,
+            "seeks": 1,
+            "dupsTested": 224,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    },
+    {
+      "v": 2,
+      "key": {
+        "city": 1,
+        "publishedAt": -1
+      },
+      "name": "idx_mongo_city_published"
+    },
+    {
+      "v": 2,
+      "key": {
+        "skills": 1,
+        "publishedAt": -1
+      },
+      "name": "idx_mongo_skills_published"
+    },
+    {
+      "v": 2,
+      "key": {
+        "company.name": 1
+      },
+      "name": "idx_mongo_company_name"
+    },
+    {
+      "v": 2,
+      "key": {
+        "publishedAt": 1
+      },
+      "name": "idx_mongo_published"
+    }
+  ],
+  "byId": {
+    "winningPlan": {
+      "isCached": false,
+      "stage": "EXPRESS_IXSCAN",
+      "keyPattern": "{ _id: 1 }",
+      "indexName": "_id_"
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "EXPRESS_IXSCAN",
+        "keyPattern": "{ _id: 1 }",
+        "indexName": "_id_",
+        "keysExamined": 1,
+        "docsExamined": 1,
+        "nReturned": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+=== by_id ===
+                                                                     QUERY PLAN                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop Left Join  (cost=8.60..19.76 rows=5 width=56) (actual time=0.094..0.097 rows=5 loops=1)
+   Buffers: shared hit=8
+   ->  Hash Join  (cost=8.31..11.34 rows=1 width=48) (actual time=0.045..0.046 rows=1 loops=1)
+         Hash Cond: (c.id = v.company_id)
+         Buffers: shared hit=5
+         ->  Seq Scan on companies c  (cost=0.00..2.80 rows=80 width=19) (actual time=0.003..0.007 rows=80 loops=1)
+               Buffers: shared hit=2
+         ->  Hash  (cost=8.30..8.30 rows=1 width=45) (actual time=0.017..0.018 rows=1 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=3
+               ->  Index Scan using pg_vacancies_pkey on pg_vacancies v  (cost=0.29..8.30 rows=1 width=45) (actual time=0.014..0.015 rows=1 loops=1)
+                     Index Cond: ((id)::text = 'vac-000100'::text)
+                     Buffers: shared hit=3
+   ->  Index Scan using idx_pg_skills_vacancy on pg_vacancy_skills s  (cost=0.29..8.38 rows=5 width=19) (actual time=0.047..0.048 rows=5 loops=1)
+         Index Cond: ((vacancy_id)::text = 'vac-000100'::text)
+         Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=421
+ Planning Time: 1.164 ms
+ Execution Time: 0.180 ms
+(20 rows)
+
+
+
+=== city_and_week ===
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Unique  (cost=957.54..963.67 rows=490 width=34) (actual time=1.740..1.817 rows=560 loops=1)
+   Buffers: shared hit=478
+   ->  Sort  (cost=957.54..958.77 rows=490 width=34) (actual time=1.739..1.758 rows=560 loops=1)
+         Sort Key: v.published_at DESC, v.id, c.name, s.skill
+         Sort Method: quicksort  Memory: 55kB
+         Buffers: shared hit=478
+         ->  Nested Loop Left Join  (cost=9.62..935.65 rows=490 width=34) (actual time=0.104..1.428 rows=560 loops=1)
+               Buffers: shared hit=472
+               ->  Hash Join  (cost=9.33..237.75 rows=98 width=26) (actual time=0.095..0.424 rows=112 loops=1)
+                     Hash Cond: (v.company_id = c.id)
+                     Buffers: shared hit=136
+                     ->  Bitmap Heap Scan on pg_vacancies v  (cost=5.53..233.68 rows=98 width=23) (actual time=0.056..0.331 rows=112 loops=1)
+                           Recheck Cond: (((city)::text = 'Москва'::text) AND (published_at >= '2026-12-16'::date) AND (published_at <= '2026-12-22'::date))
+                           Heap Blocks: exact=132
+                           Buffers: shared hit=134
+                           ->  Bitmap Index Scan on idx_pg_vacancies_city_published  (cost=0.00..5.51 rows=98 width=0) (actual time=0.028..0.028 rows=133 loops=1)
+                                 Index Cond: (((city)::text = 'Москва'::text) AND (published_at >= '2026-12-16'::date) AND (published_at <= '2026-12-22'::date))
+                                 Buffers: shared hit=2
+                     ->  Hash  (cost=2.80..2.80 rows=80 width=19) (actual time=0.025..0.026 rows=80 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                           Buffers: shared hit=2
+                           ->  Seq Scan on companies c  (cost=0.00..2.80 rows=80 width=19) (actual time=0.005..0.013 rows=80 loops=1)
+                                 Buffers: shared hit=2
+               ->  Index Scan using idx_pg_skills_vacancy on pg_vacancy_skills s  (cost=0.29..7.07 rows=5 width=19) (actual time=0.007..0.008 rows=5 loops=112)
+                     Index Cond: ((vacancy_id)::text = (v.id)::text)
+                     Buffers: shared hit=336
+ Planning:
+   Buffers: shared hit=473
+ Planning Time: 1.045 ms
+ Execution Time: 1.921 ms
+(30 rows)
+
+
+
+=== skill_and_week ===
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Unique  (cost=1790.69..1806.95 rows=1301 width=34) (actual time=3.619..3.937 rows=1120 loops=1)
+   Buffers: shared hit=1187
+   ->  Sort  (cost=1790.69..1793.94 rows=1301 width=34) (actual time=3.619..3.695 rows=1120 loops=1)
+         Sort Key: v.published_at DESC, v.id, c.name, s.skill
+         Sort Method: quicksort  Memory: 110kB
+         Buffers: shared hit=1187
+         ->  Nested Loop Left Join  (cost=476.98..1723.39 rows=1301 width=34) (actual time=0.867..2.688 rows=1120 loops=1)
+               Buffers: shared hit=1181
+               ->  Hash Join  (cost=476.69..894.59 rows=260 width=26) (actual time=0.854..2.032 rows=224 loops=1)
+                     Hash Cond: (v.company_id = c.id)
+                     Buffers: shared hit=509
+                     ->  Hash Join  (cost=472.89..890.07 rows=260 width=23) (actual time=0.813..1.954 rows=224 loops=1)
+                           Hash Cond: ((s2.vacancy_id)::text = (v.id)::text)
+                           Buffers: shared hit=507
+                           ->  Bitmap Heap Scan on pg_vacancy_skills s2  (cost=46.00..454.48 rows=3318 width=11) (actual time=0.186..0.983 rows=3333 loops=1)
+                                 Recheck Cond: ((skill)::text = 'Redis'::text)
+                                 Heap Blocks: exact=367
+                                 Buffers: shared hit=372
+                                 ->  Bitmap Index Scan on idx_pg_skills_skill  (cost=0.00..45.17 rows=3318 width=0) (actual time=0.113..0.113 rows=3900 loops=1)
+                                       Index Cond: ((skill)::text = 'Redis'::text)
+                                       Buffers: shared hit=5
+                           ->  Hash  (cost=417.08..417.08 rows=784 width=23) (actual time=0.612..0.620 rows=784 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 51kB
+                                 Buffers: shared hit=135
+                                 ->  Bitmap Heap Scan on pg_vacancies v  (cost=16.32..417.08 rows=784 width=23) (actual time=0.046..0.493 rows=784 loops=1)
+                                       Recheck Cond: ((published_at >= '2026-12-16'::date) AND (published_at <= '2026-12-22'::date))
+                                       Heap Blocks: exact=133
+                                       Buffers: shared hit=135
+                                       ->  Bitmap Index Scan on idx_pg_vacancies_published  (cost=0.00..16.12 rows=784 width=0) (actual time=0.025..0.025 rows=931 loops=1)
+                                             Index Cond: ((published_at >= '2026-12-16'::date) AND (published_at <= '2026-12-22'::date))
+                                             Buffers: shared hit=2
+                     ->  Hash  (cost=2.80..2.80 rows=80 width=19) (actual time=0.026..0.026 rows=80 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                           Buffers: shared hit=2
+                           ->  Seq Scan on companies c  (cost=0.00..2.80 rows=80 width=19) (actual time=0.004..0.011 rows=80 loops=1)
+                                 Buffers: shared hit=2
+               ->  Index Scan using idx_pg_skills_vacancy on pg_vacancy_skills s  (cost=0.29..3.14 rows=5 width=19) (actual time=0.002..0.002 rows=5 loops=224)
+                     Index Cond: ((vacancy_id)::text = (v.id)::text)
+                     Buffers: shared hit=672
+ Planning:
+   Buffers: shared hit=515
+ Planning Time: 1.158 ms
+ Execution Time: 4.093 ms
+(43 rows)
+
+
+
+=== table_sizes ===
+    table_name     | data_size | index_size | total_size 
+-------------------+-----------+------------+------------
+ pg_vacancy_skills | 2936 kB   | 5928 kB    | 8888 kB
+ pg_vacancies      | 3112 kB   | 1032 kB    | 4176 kB
+ companies         | 16 kB     | 32 kB      | 72 kB
+(3 rows)
+

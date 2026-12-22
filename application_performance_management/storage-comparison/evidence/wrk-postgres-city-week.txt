@@ -1,0 +1,13 @@
+Running 8s test @ http://127.0.0.1:18098/api/storage/postgres/vacancies?city=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&from=2026-12-16&to=2026-12-22
+  4 threads and 16 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    10.72ms    4.84ms  71.63ms   77.58%
+    Req/Sec   380.75     79.28   580.00     71.25%
+  Latency Distribution
+     50%    9.73ms
+     75%   12.83ms
+     90%   16.59ms
+     99%   27.24ms
+  12201 requests in 8.07s, 682.67MB read
+Requests/sec:   1512.79
+Transfer/sec:     84.64MB

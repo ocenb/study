@@ -1,0 +1,13 @@
+Running 8s test @ http://127.0.0.1:18098/api/storage/mongo/vacancies/by-skill?skill=Redis&from=2026-12-16&to=2026-12-22
+  4 threads and 16 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     8.49ms    2.64ms  24.39ms   70.25%
+    Req/Sec   472.26     25.79   540.00     69.38%
+  Latency Distribution
+     50%    8.06ms
+     75%    9.94ms
+     90%   12.04ms
+     99%   16.49ms
+  15095 requests in 8.03s, 1.62GB read
+Requests/sec:   1879.73
+Transfer/sec:    206.93MB

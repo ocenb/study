@@ -1,0 +1,13 @@
+Running 8s test @ http://127.0.0.1:18098/api/storage/postgres/vacancies/by-skill?skill=Redis&from=2026-12-16&to=2026-12-22
+  4 threads and 16 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    18.43ms    5.92ms  52.06ms   71.88%
+    Req/Sec   217.87     21.49   262.00     62.50%
+  Latency Distribution
+     50%   17.08ms
+     75%   22.03ms
+     90%   26.78ms
+     99%   35.49ms
+  6979 requests in 8.05s, 768.27MB read
+Requests/sec:    866.87
+Transfer/sec:     95.43MB
