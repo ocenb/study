@@ -1,0 +1,28 @@
+{
+  "record_size_bytes": 64,
+  "seed": 20261224,
+  "verify_count": 10000,
+  "sequential_sha256": "630f910ca60bcef008da147ebe32838793c9cbbc00e1731b0c7e37400f3bfdad",
+  "after_random_update_sha256": "d64e6ae81b239b88194df2d70b36d743be3999f513cee0bdc7f4c9d3d3de6ded",
+  "all_methods_byte_identical": true,
+  "offset_demo": {
+    "record_index": 4242,
+    "byte_offset": 271488,
+    "before": {
+      "pair": "CNY/RUB",
+      "bid": 12.5768,
+      "ask": 12.5832,
+      "flags": 1,
+      "sequence_tag": 1,
+      "checksum": 314100535
+    },
+    "after": {
+      "pair": "CNY/RUB",
+      "bid": 12.8268,
+      "ask": 12.8332,
+      "flags": 3,
+      "sequence_tag": 2,
+      "checksum": -253522064
+    }
+  }
+}
